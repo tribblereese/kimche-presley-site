@@ -72,4 +72,113 @@
     });
   }
 
+  /* Subtle mouse effects: hero glow and photo parallax.
+     Fine pointers only (no touch), and never with reduced motion. */
+  var fineMq = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function fxOk() { return fineMq.matches && !reduceMq.matches; }
+
+  if (fxOk()) {
+
+    /* Teal glow that eases toward the cursor, homepage hero only */
+    if (hero && hero.querySelector(".hero-poster")) {
+      var glow = document.createElement("div");
+      glow.className = "hero-glow";
+      glow.setAttribute("aria-hidden", "true");
+      (hero.querySelector(".hero-media") || hero).appendChild(glow);
+      var gx = 0, gy = 0, gtx = 0, gty = 0, glowRaf = 0, glowSeen = false, half = 260;
+      var glowTick = function () {
+        gx += (gtx - gx) * 0.08;
+        gy += (gty - gy) * 0.08;
+        glow.style.transform = "translate3d(" + (gx - half).toFixed(1) + "px," + (gy - half).toFixed(1) + "px,0)";
+        if (glow.classList.contains("on") || Math.abs(gtx - gx) > 0.5 || Math.abs(gty - gy) > 0.5) {
+          glowRaf = requestAnimationFrame(glowTick);
+        } else {
+          glowRaf = 0;
+        }
+      };
+      var glowMove = function (e) {
+        var r = hero.getBoundingClientRect();
+        gtx = e.clientX - r.left;
+        gty = e.clientY - r.top;
+        if (!glowSeen) { gx = gtx; gy = gty; glowSeen = true; }
+        if (!glowRaf) glowRaf = requestAnimationFrame(glowTick);
+      };
+      hero.addEventListener("mouseenter", function (e) {
+        if (!fxOk()) return;
+        glowSeen = false;
+        glowMove(e);
+        glow.classList.add("on");
+      }, { passive: true });
+      hero.addEventListener("mousemove", function (e) {
+        if (fxOk()) glowMove(e);
+      }, { passive: true });
+      hero.addEventListener("mouseleave", function () {
+        glow.classList.remove("on");
+      }, { passive: true });
+    }
+
+    /* Photo parallax: the image drifts a few px opposite the mouse inside its container */
+    var plxSets = [
+      { box: ".arch, .split .pic, .bio .portrait, .doccard .ph2, .sport figure picture", scale: 1.08, max: 8 },
+      { box: ".docpanel, .cut", scale: 1, max: 6 }
+    ];
+    var plx = [];
+    var plxRaf = 0;
+    plxSets.forEach(function (set) {
+      document.querySelectorAll(set.box).forEach(function (box) {
+        var img = box.querySelector("img");
+        if (!img) return;
+        plx.push({ box: box, img: img, scale: set.scale, max: set.max,
+                   x: 0, y: 0, s: 1, tx: 0, ty: 0, ts: 1, live: false, hover: false });
+      });
+    });
+    var plxTick = function () {
+      var busy = false;
+      plx.forEach(function (p) {
+        if (!p.live) return;
+        p.x += (p.tx - p.x) * 0.1;
+        p.y += (p.ty - p.y) * 0.1;
+        p.s += (p.ts - p.s) * 0.1;
+        var settled = Math.abs(p.tx - p.x) < 0.05 && Math.abs(p.ty - p.y) < 0.05 && Math.abs(p.ts - p.s) < 0.0005;
+        if (settled && !p.hover) {
+          p.live = false;
+          p.img.style.transform = "";
+          p.img.style.willChange = "";
+          return;
+        }
+        if (!settled) busy = true;
+        p.img.style.transform = "translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0)" + (p.scale > 1 ? " scale(" + p.s.toFixed(4) + ")" : "");
+      });
+      plxRaf = busy ? requestAnimationFrame(plxTick) : 0;
+    };
+    var plxKick = function () { if (!plxRaf) plxRaf = requestAnimationFrame(plxTick); };
+    plx.forEach(function (p) {
+      p.box.addEventListener("mouseenter", function () {
+        if (!fxOk()) return;
+        p.live = true;
+        p.hover = true;
+        p.ts = p.scale;
+        p.img.style.willChange = "transform";
+        plxKick();
+      }, { passive: true });
+      p.box.addEventListener("mousemove", function (e) {
+        if (!p.live || !fxOk()) return;
+        var r = p.box.getBoundingClientRect();
+        var nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
+        var ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+        /* never shift more than the scaled-up margin, so no gaps show */
+        var cap = p.scale > 1 ? Math.min(p.max, (p.scale - 1) / 2 * Math.min(r.width, r.height)) : p.max;
+        p.tx = -nx * cap;
+        p.ty = -ny * cap;
+        plxKick();
+      }, { passive: true });
+      p.box.addEventListener("mouseleave", function () {
+        p.hover = false;
+        p.tx = 0; p.ty = 0; p.ts = 1;
+        plxKick();
+      }, { passive: true });
+    });
+  }
+
 })();
