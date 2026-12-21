@@ -1063,3 +1063,59 @@ footer .area { text-align: center; font-size: 13px; color: #A9C6C1; }
 /* 3. Gentle mouse parallax on photos (JS sets the transform; the container clips any overflow) */
 .sport figure picture { border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
 .sport figure picture img { box-shadow: none; }
+
+/* Dec 18 2026 meeting: larger header logo, larger nav, bolder eyebrow labels, larger bio text, larger homepage titles */
+.logo img { height: 46px; }
+nav.main a { font-size: 15px; font-weight: 700; }
+.menu-panel nav a { font-size: 24px; }
+.eye { font-size: 13.5px; font-weight: 700; }
+.bio .prose { font-size: 19px; line-height: 1.7; }
+.bio .prose strong, .creds strong { font-weight: 700; color: var(--ink); }
+body.home h2 { font-size: clamp(33px, 4vw, 54px); }
+body.home h3 { font-size: 26px; }
+body.home .s h3, body.home .si h3 { font-size: 24px; }
+body.home .doc h3 { font-size: 30px; }
+body.home .st h3 { font-size: 24px; }
+body.home .strip-head h2 { font-size: clamp(29px, 2.9vw, 38px); }
+@media (max-width: 640px) {
+  .logo img { height: 30px; }
+  .bio .prose { font-size: 18.5px; }
+}
+
+/* Dec 21 2026: bold phone numbers, names kept whole on one line, Dr. Rasha placeholder card */
+strong.tel { font-weight: 700; white-space: nowrap; }
+.hc .btn .n strong.tel { font-weight: 700; }
+.nowrap-name { white-space: nowrap; }
+.phero h1.names-h1 { max-width: none; }
+.names-h1 .nm { display: block; white-space: nowrap; }
+.doccard-soon { background: var(--cream); border: 1.5px dashed var(--teal); }
+.doccard-soon .body { justify-content: center; text-align: center; align-items: center; min-height: 100%; }
+@media (min-width: 701px) {
+  .doccards .doccard-soon { grid-column: 1 / -1; width: calc(50% - 12px); justify-self: center; }
+}
+h1.nowrap-name { white-space: normal; }
+h1.nowrap-name .nm { display: inline-block; white-space: nowrap; }
+@media (max-width: 340px) {
+  .phero h1.names-h1 { font-size: 26px; }
+  .doccard h3.nowrap-name { font-size: 20px; }
+}
+/* Dec 21 2026: keep the header logo at its true proportions and the bold call button on one line.
+   The full logo, nav, and bold button no longer fit side by side below 1320px, so the menu button
+   takes over there; 1320 to 1539px uses slightly tighter nav spacing. */
+@media (min-width: 1181px) {
+  .logo, .logo picture, .logo img { flex-shrink: 0; }
+  .logo img { max-width: none; }
+  .hc .btn { white-space: nowrap; flex-shrink: 0; }
+}
+@media (min-width: 1181px) and (max-width: 1319px) {
+  nav.main { display: none; }
+  .burger { display: block; }
+  .hc { justify-self: end; }
+}
+@media (min-width: 1320px) and (max-width: 1539px) {
+  .site-header .wrap { gap: 18px; }
+  nav.main { gap: 16px; }
+  nav.main a { font-size: 14px; letter-spacing: .035em; }
+  .hc .btn { padding-left: 20px; padding-right: 20px; }
+}
+.teamgrid .tm-soon { border: 1.5px dashed var(--teal); text-align: center; }
