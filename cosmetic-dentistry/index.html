@@ -288,114 +288,120 @@
       </div>
       <!-- PLACEHOLDER: released before-and-after pairs with captions and signed permission. The six cases below are the same patient-approved photos used in the homepage gallery. -->
       <div class="cases">
-  <figure class="case rv">
-    <div class="two">
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-2-before.webp" type="image/webp">
-          <img src="../img/ba/case-2-before.jpg" alt="Before photo, patient case 2" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">Before</span>
-      </div>
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-2-after.webp" type="image/webp">
-          <img src="../img/ba/case-2-after.jpg" alt="After photo, patient case 2" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">After</span>
-      </div>
-    </div>
-  </figure>
-  <figure class="case rv">
-    <div class="two">
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-4-before.webp" type="image/webp">
-          <img src="../img/ba/case-4-before.jpg" alt="Before photo, patient case 4" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">Before</span>
-      </div>
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-4-after.webp" type="image/webp">
-          <img src="../img/ba/case-4-after.jpg" alt="After photo, patient case 4" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">After</span>
-      </div>
-    </div>
-  </figure>
-  <figure class="case rv">
-    <div class="two">
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-5-before.webp" type="image/webp">
-          <img src="../img/ba/case-5-before.jpg" alt="Before photo, patient case 5" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">Before</span>
-      </div>
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-5-after.webp" type="image/webp">
-          <img src="../img/ba/case-5-after.jpg" alt="After photo, patient case 5" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">After</span>
-      </div>
-    </div>
-  </figure>
-  <figure class="case rv">
-    <div class="two">
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-6-before.webp" type="image/webp">
-          <img src="../img/ba/case-6-before.jpg" alt="Before photo, patient case 6" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">Before</span>
-      </div>
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-6-after.webp" type="image/webp">
-          <img src="../img/ba/case-6-after.jpg" alt="After photo, patient case 6" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">After</span>
-      </div>
-    </div>
-  </figure>
-  <figure class="case rv">
-    <div class="two">
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-7-before.webp" type="image/webp">
-          <img src="../img/ba/case-7-before.jpg" alt="Before photo, patient case 7" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">Before</span>
-      </div>
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-7-after.webp" type="image/webp">
-          <img src="../img/ba/case-7-after.jpg" alt="After photo, patient case 7" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">After</span>
-      </div>
-    </div>
-  </figure>
-  <figure class="case rv">
-    <div class="two">
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-9-before.webp" type="image/webp">
-          <img src="../img/ba/case-9-before.jpg" alt="Before photo, patient case 9" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">Before</span>
-      </div>
-      <div class="shot">
-        <picture>
-          <source srcset="../img/ba/case-9-after.webp" type="image/webp">
-          <img src="../img/ba/case-9-after.jpg" alt="After photo, patient case 9" width="600" height="400" loading="lazy" decoding="async">
-        </picture>
-        <span class="lbl">After</span>
-      </div>
-    </div>
-  </figure>
+        <figure class="case ba rv" data-case="2">
+          <button class="ba-btn" type="button" aria-pressed="false" aria-label="Patient case 2: showing the after photo. Show the before photo.">
+            <span class="ba-media">
+              <picture class="ba-after">
+                <source srcset="../img/ba/case-2-after.webp" type="image/webp">
+                <img src="../img/ba/case-2-after.jpg" alt="After photo, patient case 2" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ba-before" aria-hidden="true">
+                <source srcset="../img/ba/case-2-before.webp" type="image/webp">
+                <img src="../img/ba/case-2-before.jpg" alt="Before photo, patient case 2" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag" aria-hidden="true"><span class="t-after">After</span><span class="t-before">Before</span></span>
+            </span>
+            <span class="ba-foot" aria-hidden="true">
+              <span class="ba-switch"><span class="sw-after">After</span><span class="sw-before">Before</span></span>
+              <span class="ba-hint"><span class="h-hover">Hover or click to switch</span><span class="h-tap">Tap to switch</span></span>
+            </span>
+          </button>
+        </figure>
+        <figure class="case ba rv" data-case="4">
+          <button class="ba-btn" type="button" aria-pressed="false" aria-label="Patient case 4: showing the after photo. Show the before photo.">
+            <span class="ba-media">
+              <picture class="ba-after">
+                <source srcset="../img/ba/case-4-after.webp" type="image/webp">
+                <img src="../img/ba/case-4-after.jpg" alt="After photo, patient case 4" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ba-before" aria-hidden="true">
+                <source srcset="../img/ba/case-4-before.webp" type="image/webp">
+                <img src="../img/ba/case-4-before.jpg" alt="Before photo, patient case 4" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag" aria-hidden="true"><span class="t-after">After</span><span class="t-before">Before</span></span>
+            </span>
+            <span class="ba-foot" aria-hidden="true">
+              <span class="ba-switch"><span class="sw-after">After</span><span class="sw-before">Before</span></span>
+              <span class="ba-hint"><span class="h-hover">Hover or click to switch</span><span class="h-tap">Tap to switch</span></span>
+            </span>
+          </button>
+        </figure>
+        <figure class="case ba rv" data-case="5">
+          <button class="ba-btn" type="button" aria-pressed="false" aria-label="Patient case 5: showing the after photo. Show the before photo.">
+            <span class="ba-media">
+              <picture class="ba-after">
+                <source srcset="../img/ba/case-5-after.webp" type="image/webp">
+                <img src="../img/ba/case-5-after.jpg" alt="After photo, patient case 5" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ba-before" aria-hidden="true">
+                <source srcset="../img/ba/case-5-before.webp" type="image/webp">
+                <img src="../img/ba/case-5-before.jpg" alt="Before photo, patient case 5" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag" aria-hidden="true"><span class="t-after">After</span><span class="t-before">Before</span></span>
+            </span>
+            <span class="ba-foot" aria-hidden="true">
+              <span class="ba-switch"><span class="sw-after">After</span><span class="sw-before">Before</span></span>
+              <span class="ba-hint"><span class="h-hover">Hover or click to switch</span><span class="h-tap">Tap to switch</span></span>
+            </span>
+          </button>
+        </figure>
+        <figure class="case ba rv" data-case="6">
+          <button class="ba-btn" type="button" aria-pressed="false" aria-label="Patient case 6: showing the after photo. Show the before photo.">
+            <span class="ba-media">
+              <picture class="ba-after">
+                <source srcset="../img/ba/case-6-after.webp" type="image/webp">
+                <img src="../img/ba/case-6-after.jpg" alt="After photo, patient case 6" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ba-before" aria-hidden="true">
+                <source srcset="../img/ba/case-6-before.webp" type="image/webp">
+                <img src="../img/ba/case-6-before.jpg" alt="Before photo, patient case 6" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag" aria-hidden="true"><span class="t-after">After</span><span class="t-before">Before</span></span>
+            </span>
+            <span class="ba-foot" aria-hidden="true">
+              <span class="ba-switch"><span class="sw-after">After</span><span class="sw-before">Before</span></span>
+              <span class="ba-hint"><span class="h-hover">Hover or click to switch</span><span class="h-tap">Tap to switch</span></span>
+            </span>
+          </button>
+        </figure>
+        <figure class="case ba rv" data-case="7">
+          <button class="ba-btn" type="button" aria-pressed="false" aria-label="Patient case 7: showing the after photo. Show the before photo.">
+            <span class="ba-media">
+              <picture class="ba-after">
+                <source srcset="../img/ba/case-7-after.webp" type="image/webp">
+                <img src="../img/ba/case-7-after.jpg" alt="After photo, patient case 7" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ba-before" aria-hidden="true">
+                <source srcset="../img/ba/case-7-before.webp" type="image/webp">
+                <img src="../img/ba/case-7-before.jpg" alt="Before photo, patient case 7" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag" aria-hidden="true"><span class="t-after">After</span><span class="t-before">Before</span></span>
+            </span>
+            <span class="ba-foot" aria-hidden="true">
+              <span class="ba-switch"><span class="sw-after">After</span><span class="sw-before">Before</span></span>
+              <span class="ba-hint"><span class="h-hover">Hover or click to switch</span><span class="h-tap">Tap to switch</span></span>
+            </span>
+          </button>
+        </figure>
+        <figure class="case ba rv" data-case="9">
+          <button class="ba-btn" type="button" aria-pressed="false" aria-label="Patient case 9: showing the after photo. Show the before photo.">
+            <span class="ba-media">
+              <picture class="ba-after">
+                <source srcset="../img/ba/case-9-after.webp" type="image/webp">
+                <img src="../img/ba/case-9-after.jpg" alt="After photo, patient case 9" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ba-before" aria-hidden="true">
+                <source srcset="../img/ba/case-9-before.webp" type="image/webp">
+                <img src="../img/ba/case-9-before.jpg" alt="Before photo, patient case 9" width="600" height="400" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag" aria-hidden="true"><span class="t-after">After</span><span class="t-before">Before</span></span>
+            </span>
+            <span class="ba-foot" aria-hidden="true">
+              <span class="ba-switch"><span class="sw-after">After</span><span class="sw-before">Before</span></span>
+              <span class="ba-hint"><span class="h-hover">Hover or click to switch</span><span class="h-tap">Tap to switch</span></span>
+            </span>
+          </button>
+        </figure>
     </div>
       <p class="plead center" style="margin-top:26px">Individual results vary.</p>
     </div>
