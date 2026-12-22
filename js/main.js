@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -180,5 +181,43 @@
       }, { passive: true });
     });
   }
+
+  /* Smile gallery: after photo by default; click, tap or keyboard toggles the before photo.
+     On fine pointers, hovering shows the before photo; a click while hovering pins the
+     opposite state until the pointer leaves, so a click always changes what is shown. */
+  var baFine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  document.querySelectorAll(".ba-btn").forEach(function (btn) {
+    var fig = btn.closest(".ba");
+    if (!fig) return;
+    var n = fig.getAttribute("data-case") || "";
+    var pinned = false;   /* set by click, tap or keyboard */
+    var hovering = false; /* mouse hover on fine pointers */
+    var override = null;  /* click result that wins over hover until the pointer leaves */
+    function render() {
+      var before = override !== null ? override : (pinned || hovering);
+      fig.classList.toggle("show-before", before);
+      btn.setAttribute("aria-pressed", String(pinned));
+      btn.setAttribute("aria-label", before
+        ? "Patient case " + n + ": showing the before photo. Show the after photo."
+        : "Patient case " + n + ": showing the after photo. Show the before photo.");
+    }
+    btn.addEventListener("click", function () {
+      var before = fig.classList.contains("show-before");
+      pinned = !before;
+      override = hovering ? pinned : null;
+      render();
+    });
+    btn.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse" || !baFine.matches) return;
+      hovering = true;
+      render();
+    });
+    btn.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse") return;
+      hovering = false;
+      override = null;
+      render();
+    });
+  });
 
 })();

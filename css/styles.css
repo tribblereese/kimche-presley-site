@@ -1119,3 +1119,91 @@ h1.nowrap-name .nm { display: inline-block; white-space: nowrap; }
   .hc .btn { padding-left: 20px; padding-right: 20px; }
 }
 .teamgrid .tm-soon { border: 1.5px dashed var(--teal); text-align: center; }
+
+/* Smile gallery: after photo first, before photo revealed on hover, tap, click or keyboard */
+.case.ba { padding: 10px 10px 0; }
+.ba-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.ba-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
+.ba-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--mist);
+}
+.ba-media picture { position: absolute; inset: 0; display: block; }
+.ba-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.ba-before {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+.ba-tag {
+  position: absolute;
+  left: 12px; bottom: 12px;
+  display: grid;
+  background: rgba(255, 255, 255, .94);
+  color: #163330;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+  line-height: 1.5;
+  box-shadow: 0 4px 14px -8px rgba(20, 60, 55, .6);
+}
+.ba-tag > span { grid-area: 1 / 1; transition: opacity .35s ease; }
+.ba-tag .t-before, .ba-switch .sw-before { opacity: 0; }
+.ba-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 6px 13px;
+}
+.ba-switch {
+  display: grid;
+  font-family: "Marcellus", Georgia, serif;
+  font-size: 17px;
+  color: var(--deep);
+  line-height: 1.3;
+}
+.ba-switch > span { grid-area: 1 / 1; transition: opacity .35s ease; }
+.ba-hint {
+  font-size: 12.5px;
+  color: var(--mute);
+  letter-spacing: .02em;
+  text-align: right;
+}
+.ba-hint .h-tap { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .ba-hint .h-hover { display: none; }
+  .ba-hint .h-tap { display: inline; }
+}
+
+/* Revealed state: .show-before is set by JS on click, tap, keyboard or mouse hover.
+   Without JS, a mouse hover still reveals the before photo. */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.js) .ba-btn:hover .ba-before { opacity: 1; }
+  html:not(.js) .ba-btn:hover .t-after, html:not(.js) .ba-btn:hover .sw-after { opacity: 0; }
+  html:not(.js) .ba-btn:hover .t-before, html:not(.js) .ba-btn:hover .sw-before { opacity: 1; }
+}
+.ba.show-before .ba-before { opacity: 1; }
+.ba.show-before .t-after, .ba.show-before .sw-after { opacity: 0; }
+.ba.show-before .t-before, .ba.show-before .sw-before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .ba-btn:hover .ba-hint { color: var(--deep); }
+}
