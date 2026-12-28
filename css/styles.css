@@ -1207,3 +1207,52 @@ h1.nowrap-name .nm { display: inline-block; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) {
   .ba-btn:hover .ba-hint { color: var(--deep); }
 }
+
+/* Dec 28 2026 polish: About page bio copy matches the individual bio pages, larger homepage hero headline, featured services */
+.prose.bio-copy { font-size: 19px; line-height: 1.7; }
+.prose.bio-copy strong { font-weight: 700; color: var(--ink); }
+@media (max-width: 640px) {
+  .prose.bio-copy { font-size: 18.5px; }
+}
+body.home .hero h1 { font-size: clamp(42px, 5.7vw, 82px); }
+@media (max-width: 640px) {
+  body.home .hero h1 { font-size: clamp(38px, 10.25vw, 41px); }
+}
+
+.featured-care {
+  background: var(--mist);
+  border-radius: 18px;
+  padding: clamp(26px, 3.6vw, 48px);
+  margin-bottom: clamp(44px, 5vw, 68px);
+}
+.featured-care .eye { margin-bottom: 22px; }
+.feat-grid { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.feat-grid li {
+  grid-column: span 2;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 24px 26px 26px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.feat-grid li:nth-child(4) { grid-column: 2 / span 2; }
+.feat-grid li:nth-child(5) { grid-column: 4 / span 2; }
+.feat-grid .n { font-family: "Marcellus", Georgia, serif; color: var(--teal); font-size: 16px; letter-spacing: .12em; line-height: 1.6; flex-shrink: 0; }
+.feat-grid b { display: block; font-family: "Marcellus", Georgia, serif; font-weight: 400; font-size: 23px; line-height: 1.25; color: var(--deep); }
+.feat-grid li div > span { display: block; color: var(--mute); font-size: 15.5px; margin-top: 8px; line-height: 1.6; }
+.feat-grid a { color: var(--deep); }
+.care-rest { font-size: 28px; margin-bottom: 10px; }
+@media (max-width: 1000px) {
+  .feat-grid { grid-template-columns: 1fr 1fr; }
+  .feat-grid li, .feat-grid li:nth-child(4), .feat-grid li:nth-child(5) { grid-column: auto; }
+  .feat-grid li:nth-child(5) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .feat-grid { grid-template-columns: 1fr; gap: 14px; }
+  .feat-grid li:nth-child(5) { grid-column: auto; }
+  .feat-grid li { padding: 20px 20px 22px; }
+  .feat-grid b { font-size: 21px; }
+}
