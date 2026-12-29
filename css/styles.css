@@ -1256,3 +1256,35 @@ body.home .hero h1 { font-size: clamp(42px, 5.7vw, 82px); }
   .feat-grid li { padding: 20px 20px 22px; }
   .feat-grid b { font-size: 21px; }
 }
+
+/* Dec 29 2026: website policy pages and footer links */
+.foot-legal { border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 18px; }
+.foot-legal a[aria-current="page"] { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+footer a:focus-visible, .policy-copy a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.policy-copy a:focus-visible { outline-color: var(--deep-dark); }
+.policy-section { padding: clamp(44px, 6vw, 80px) 0; }
+.phero:has(+ .policy-section) .crumb { margin-bottom: 28px; }
+.policy-copy { max-width: 780px; margin: 0 auto; font-size: 18px; line-height: 1.7; color: #3C4A48; overflow-wrap: break-word; }
+.policy-copy p, .policy-copy ul, .policy-copy ol { margin: 0 0 1.1em; }
+.policy-copy ul, .policy-copy ol { padding-left: 1.3em; }
+.policy-copy li + li { margin-top: .4em; }
+.policy-copy h2 { margin: 1.8em 0 .6em; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; scroll-margin-top: calc(var(--header-h) + 20px); }
+.policy-copy h3 { margin: 1.4em 0 .4em; font-size: 23px; line-height: 1.25; }
+.policy-copy a { color: var(--deep-dark); text-decoration: underline; text-underline-offset: 3px; }
+.policy-copy a:hover { color: var(--ink); }
+.policy-copy strong { color: var(--ink); }
+.policy-copy .policy-date { font-size: 15px; color: var(--mute); font-weight: 600; letter-spacing: .02em; }
+.policy-note { background: var(--mist); border-left: 4px solid var(--deep); border-radius: 6px; padding: 20px 24px; margin: 24px 0; }
+.policy-note p:last-child { margin-bottom: 0; }
+.policy-help { margin-top: 48px; padding: 28px 30px; background: var(--cream); border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: calc(var(--header-h) + 20px); }
+.policy-help h2 { margin-top: 0; }
+.policy-help address { font-style: normal; margin: 0; }
+.policy-help > :last-child { margin-bottom: 0; }
+@media (max-width: 700px) {
+  .policy-copy { font-size: 17px; overflow-wrap: anywhere; }
+  .policy-note, .policy-help { padding: 20px; }
+  .foot-legal a { display: inline-flex; align-items: center; min-height: 32px; }
+}
+@media print {
+  body:has(.policy-copy) .util, body:has(.policy-copy) .site-header, body:has(.policy-copy) .menu-panel, body:has(.policy-copy) .mcall, body:has(.policy-copy) footer { display: none !important; }
+}

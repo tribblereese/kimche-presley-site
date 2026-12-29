@@ -92,3 +92,7 @@ input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--de
 }
 
 [tabindex="-1"]:focus { outline: none; }
+
+.q-legal { background: var(--footer); padding: 24px 18px; }
+.q-legal nav { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 14px; }
+.q-legal a { color: #E6F2EF; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
