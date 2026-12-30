@@ -1292,7 +1292,7 @@ footer a:focus-visible, .policy-copy a:focus-visible { outline: 3px solid var(--
 /* Dec 30 2026: office video in the homepage hero, with a still poster first */
 .hero-poster {
   background:
-    url("../img/kp-hero-loop-poster.jpg") center / cover no-repeat,
+    url("../img/kp-hero-loop-poster-v2.jpg") center / cover no-repeat,
     #3d756e;
   animation: none;
 }
