@@ -23,6 +23,7 @@
 <link rel="icon" href="img/logo-ink.png" type="image/png">
 <link rel="preload" href="fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/kp-hero-loop-poster.jpg" as="image" type="image/jpeg" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 
 <script type="application/ld+json">
@@ -161,10 +162,26 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media" aria-hidden="true">
-      <!-- Video slot: drop the office montage here, muted, looped, playsinline, with a poster. -->
       <div class="hero-poster"></div>
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/kp-hero-loop-poster.jpg" width="1920" height="1080" tabindex="-1" disablepictureinpicture disableremoteplayback>
+        <source data-src="video/kp-hero-loop.webm" type="video/webm">
+        <source data-src="video/kp-hero-loop.mp4" type="video/mp4">
+      </video>
     </div>
-    <!-- PLACEHOLDER: OFFICE VIDEO MONTAGE. Drop the muted looping video into .hero-media and put a poster frame here. -->
+    <script>
+      (function () {
+        var v = document.querySelector(".hero-video");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var c = navigator.connection;
+        v.muted = true;
+        if (reduce || (c && c.saveData)) {
+          v.removeAttribute("autoplay");
+          v.preload = "none";
+        } else if (window.matchMedia("(max-width: 640px)").matches) {
+          v.preload = "none";
+        }
+      })();
+    </script>
     <div class="in">
       <button class="play" type="button" aria-pressed="false" aria-label="Pause background motion">
         <span class="ico" aria-hidden="true"></span>

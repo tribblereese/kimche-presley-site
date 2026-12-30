@@ -1288,3 +1288,62 @@ footer a:focus-visible, .policy-copy a:focus-visible { outline: 3px solid var(--
 @media print {
   body:has(.policy-copy) .util, body:has(.policy-copy) .site-header, body:has(.policy-copy) .menu-panel, body:has(.policy-copy) .mcall, body:has(.policy-copy) footer { display: none !important; }
 }
+
+/* Dec 30 2026: office video in the homepage hero, with a still poster first */
+.hero-poster {
+  background:
+    url("../img/kp-hero-loop-poster.jpg") center / cover no-repeat,
+    #3d756e;
+  animation: none;
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+.hero-video.is-playing { opacity: 1; }
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at center, rgba(10, 38, 35, .64) 35%, rgba(10, 38, 35, .40) 100%),
+    linear-gradient(180deg, rgba(10, 38, 35, .20), rgba(10, 38, 35, .10) 50%, rgba(10, 38, 35, .45));
+  pointer-events: none;
+}
+.hero-glow { z-index: 3; }
+.hero .play .ico {
+  width: 18px;
+  height: 20px;
+  margin-left: 0;
+  border: 0;
+  border-left: 6px solid #fff;
+  border-right: 6px solid #fff;
+}
+.hero .play[aria-pressed="true"] .ico {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-left: 18px solid #fff;
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  margin-left: 5px;
+}
+.play:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@media (max-width: 640px) {
+  .hero-media::after {
+    background: linear-gradient(180deg, rgba(10, 38, 35, .62), rgba(10, 38, 35, .7));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { visibility: hidden; opacity: 0; }
+}

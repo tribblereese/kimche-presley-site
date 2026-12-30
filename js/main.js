@@ -57,20 +57,133 @@
     });
   }
 
-  /* Hero motion pause control (works now for the poster, and later for the video) */
+  /* Hero background video: the poster paints first, and the video starts after the page loads. */
   var hero = document.querySelector(".hero");
   var play = document.querySelector(".play");
   if (hero && play) {
-    play.addEventListener("click", function () {
-      var paused = !hero.classList.contains("paused");
+    var video = hero.querySelector("video");
+    var motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var connection = navigator.connection;
+    var saveData = !!(connection && connection.saveData);
+    var userPaused = false;
+    var ready = false;
+    var visible = true;
+    var loaded = false;
+
+    function setPausedUi(paused) {
       hero.classList.toggle("paused", paused);
       play.setAttribute("aria-pressed", String(paused));
       play.setAttribute("aria-label", paused ? "Play background motion" : "Pause background motion");
-      var video = hero.querySelector("video");
-      if (video) {
-        if (paused) { video.pause(); } else { video.play().catch(function () {}); }
+    }
+
+    if (!video) {
+      play.addEventListener("click", function () {
+        setPausedUi(!hero.classList.contains("paused"));
+      });
+    } else {
+      var sources = video.querySelectorAll("source[data-src]");
+
+      function startVideo() {
+        if (!ready || motionMq.matches || saveData || userPaused || !visible || document.hidden) return;
+        if (!loaded) {
+          sources.forEach(function (source) {
+            source.src = source.getAttribute("data-src");
+          });
+          video.muted = true;
+          video.defaultMuted = true;
+          loaded = true;
+          video.load();
+        }
+        var attempt = video.play();
+        if (attempt && attempt.catch) {
+          attempt.catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            /* Autoplay may be blocked, for example in low power mode. Let the visitor start it. */
+            if (!motionMq.matches && video.paused && !userPaused && visible && !document.hidden) {
+              userPaused = true;
+              setPausedUi(true);
+            }
+          });
+        }
       }
-    });
+
+      function showStatic() {
+        video.removeAttribute("autoplay");
+        video.pause();
+        video.classList.remove("is-playing");
+        if (loaded) {
+          sources.forEach(function (source) { source.removeAttribute("src"); });
+          video.preload = "none";
+          loaded = false;
+          video.load();
+        }
+      }
+
+      video.addEventListener("playing", function () {
+        if (motionMq.matches || saveData || userPaused) {
+          video.pause();
+          return;
+        }
+        video.classList.add("is-playing");
+      });
+
+      if (saveData) {
+        /* Keep the poster for Save-Data visitors, and let them start the video themselves. */
+        userPaused = true;
+        setPausedUi(true);
+      }
+
+      play.addEventListener("click", function () {
+        if (motionMq.matches) return;
+        if (saveData) saveData = false;
+        userPaused = !userPaused;
+        setPausedUi(userPaused);
+        if (userPaused) {
+          video.removeAttribute("autoplay");
+          video.pause();
+        } else {
+          video.setAttribute("autoplay", "");
+          startVideo();
+        }
+      });
+
+      function onMotionChange() {
+        if (motionMq.matches) {
+          showStatic();
+        } else if (!userPaused && !saveData) {
+          video.setAttribute("autoplay", "");
+          startVideo();
+        }
+      }
+      if (motionMq.addEventListener) motionMq.addEventListener("change", onMotionChange);
+      else if (motionMq.addListener) motionMq.addListener(onMotionChange);
+
+      if ("IntersectionObserver" in window) {
+        var heroRect = hero.getBoundingClientRect();
+        visible = heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          if (visible) startVideo();
+          else if (loaded && !video.paused) video.pause();
+        }).observe(hero);
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (loaded && !video.paused) video.pause();
+        } else {
+          startVideo();
+        }
+      });
+
+      function begin() {
+        var run = function () { ready = true; startVideo(); };
+        if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 1200 });
+        else window.setTimeout(run, 150);
+      }
+      if (document.readyState === "complete") begin();
+      else window.addEventListener("load", begin, { once: true });
+    }
   }
 
   /* Subtle mouse effects: hero glow and photo parallax.
