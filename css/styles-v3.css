@@ -1390,3 +1390,25 @@ footer a:focus-visible, .policy-copy a:focus-visible { outline: 3px solid var(--
 @media (max-width: 560px) {
   .svc .arch.arch-team { height: auto; aspect-ratio: auto; }
 }
+
+/* Dec 31 2026: keep each dentist's title and name together in the homepage card */
+.ribbon .txt { container-type: inline-size; }
+.ribbon h2 { text-wrap: balance; }
+@container (max-width: 480px) {
+  .ribbon h2 { font-size: clamp(30px, 10.5cqw, 40px); }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  .ribbon .card {
+    grid-template-columns: 260px 1fr auto;
+    gap: 20px;
+    padding: 0 28px 0 20px;
+  }
+  .ribbon .cut { width: 260px; }
+  .ribbon .cut picture { width: 260px; }
+}
+@media (max-width: 340px) {
+  .ribbon h2 { font-size: 28px; }
+}
+@media (max-width: 340px) {
+  html body.home .ribbon h2 { font-size: 25px; }
+}
