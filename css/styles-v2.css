@@ -1347,3 +1347,46 @@ footer a:focus-visible, .policy-copy a:focus-visible { outline: 3px solid var(--
 @media (prefers-reduced-motion: reduce) {
   .hero-video { visibility: hidden; opacity: 0; }
 }
+
+/* Dec 31 2026: full team photo and first-visit layout */
+.svc .arch.arch-team {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 14px;
+}
+.svc .arch.arch-team picture {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.svc .arch.arch-team img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  transform: none !important;
+}
+.split .pic.team-pic img { object-fit: contain !important; object-position: center; transform: none !important; }
+
+.first-visit > .first-visit-head { grid-column: 1 / -1; }
+.first-visit > .first-visit-head h2 { margin: 0; }
+.first-visit { row-gap: 28px; align-items: start; }
+.first-visit .prose { margin: 0; }
+.first-visit-photo { width: 100%; }
+.first-visit-photo .pic { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
+.first-visit-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: none !important; }
+@media (min-width: 1001px) {
+  #np-visit-title { white-space: nowrap; }
+}
+@media (max-width: 1000px) {
+  .first-visit-photo .pic { max-width: none; }
+}
+@media (max-width: 560px) {
+  .svc .arch.arch-team { height: auto; aspect-ratio: auto; }
+}
